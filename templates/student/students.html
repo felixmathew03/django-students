@@ -1,0 +1,14 @@
+{% extends 'student/base.html' %}
+{% load static%}
+{% block title %}Students page{% endblock %}
+{% block contents %}
+<a href="{% url 'add_student' %}">Add student</a>
+    {% for student in students %}
+        <h2>
+            Name: 
+            <a href="/students/{{student.name}}">{{student.name}}</a>
+        </h2>
+        <hr>
+    {% endfor %}
+    <img src="{% static  'images/lion.jpeg' %}" alt="">
+{% endblock %}
