@@ -1,0 +1,26 @@
+{% extends 'student/base.html' %} {% block title %}Students page{% endblock %}
+{% block contents %}
+<form action="" method="post">
+  {% csrf_token %}
+  <p>
+    <label for="">Name: </label>
+    <input type="text" name="name" id="" value="{{student.name}}" />
+  </p>
+  <p>
+    <label for="">Age: </label>
+    <input type="number" name="age" id="" value="{{student.age}}" />
+  </p>
+  <p>
+    <label for="">Course: </label>
+    <select name="course" id="">
+        {% for course in courses %}
+          <option value="{{course.id}}"
+            {% if student.course == course %} selected {% endif %}
+          >{{course.name}}</option>
+        {% endfor %}
+    </select>
+</p>
+  <p><input type="submit" value="Edit student" /></p>
+</form>
+
+{% endblock %}

@@ -3,5 +3,8 @@
 {% block contents %}
     <h2>Name:{{student.name}}</h2>
     <h2>Age:{{student.age}}</h2>
-    <h2>Course:{{student.course}}</h2>
+    <h2>Course:{{student.course.name}}</h2>
+    <a href="/students/{{student.id}}/delete">
+        Delete student
+    </a>
 {% endblock %}
