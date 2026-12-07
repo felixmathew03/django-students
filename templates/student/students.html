@@ -2,6 +2,17 @@
 {% load static%}
 {% block title %}Students page{% endblock %}
 {% block contents %}
+
+<form action="">
+    <select name="course" id="">
+        <option value="">All</option>
+        {% for course in courses %}
+            <option value="{{course.id}}">{{course.name}}</option>
+        {% endfor %}
+    </select>
+    <input type="submit" value="Filter">
+</form>
+
 <a href="{% url 'add_student' %}">Add student</a>
     {% for student in students %}
         <h2>
